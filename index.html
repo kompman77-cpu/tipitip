@@ -156,9 +156,7 @@ function renderCatalog(){
  }
  $('serieslist').innerHTML=h;
 }
-function openSeries(i){
- location.href=seriesUrl(SERIES[i]);
-}
+function openSeries(i){  window.open(seriesUrl(SERIES[i]),'_blank'); }
 
 /* ---------- ВЕСЬ ЭКРАН ---------- */
 function toggleFS(){

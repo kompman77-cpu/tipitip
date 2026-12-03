@@ -43,10 +43,8 @@ h2.sec{font-size:20px;margin:6px 0 12px;color:#ffd93d}
 .series .cnt{font-size:13px;color:#9fb2d8;text-align:right;white-space:nowrap}
 .gold{border-left-color:#ff9800;background:#3a3050}
 /* ---------- СЕРИЯ ---------- */
-#seriesbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .abtn{background:#ffd93d;color:#1a2340;border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer}
 .ghost{background:transparent;color:#cdd9f0;border:2px solid #4a5f8f}
-#iframe{width:100%;height:82vh;border:2px solid #4a5f8f;border-radius:12px;background:#fff;display:block}
 /* ---------- ВЕСЬ ЭКРАН / PWA ---------- */
 #topbar{padding-top:calc(10px + env(safe-area-inset-top))}
 #topbar{padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
@@ -88,17 +86,7 @@ a{color:#7fc4ff}
 <div class="page on" id="page_catalog">
   <h2 class="sec">Серии</h2>
   <div id="serieslist"></div>
-  <div class="note-s">Нажми на серию — вкладыши откроются сразу, напрямую с сайта wrappers.ru. Листай страницу пальцем. Если окно пустое — жми «Открыть в браузере».</div>
-</div>
-
-<!-- СЕРИЯ -->
-<div class="page" id="page_series">
-  <div id="seriesbar">
-    <button class="abtn ghost" onclick="closeSeries()">‹ Каталог</button>
-    <a id="openbr" href="#" target="_blank"><button class="abtn ghost">Открыть в браузере</button></a>
-  </div>
-  <h2 class="sec" id="sername"></h2>
-  <iframe id="iframe"></iframe>
+  <div class="note-s">Нажми на серию — вкладыши откроются сразу, напрямую с сайта wrappers.ru. Вернуться в каталог — кнопкой «Назад».</div>
 </div>
 
 <!-- НЮАНСЫ -->
@@ -158,7 +146,6 @@ function showTab(t){
  for(var i=0;i<tabs.length;i++)tabs[i].className='tab'+(tabs[i].id=='tab_'+t?' on':'');
  for(var j=0;j<pages.length;j++)pages[j].className='page'+(pages[j].id=='page_'+t?' on':'');
  if(t=='catalog')renderCatalog();
- if(t!='series'){$('iframe').src='about:blank';}
 }
 function renderCatalog(){
  var h='';
@@ -170,13 +157,8 @@ function renderCatalog(){
  $('serieslist').innerHTML=h;
 }
 function openSeries(i){
- var s=SERIES[i],u=seriesUrl(s);
- showTab('series');
- $('sername').textContent=s.t+' · № '+s.r;
- $('iframe').src=u;
- $('openbr').href=u;
+ location.href=seriesUrl(SERIES[i]);
 }
-function closeSeries(){$('iframe').src='about:blank';showTab('catalog')}
 
 /* ---------- ВЕСЬ ЭКРАН ---------- */
 function toggleFS(){
